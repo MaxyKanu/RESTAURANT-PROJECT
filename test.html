@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CUBE Restaurant | Premium Dining Experience</title>
+  <link rel="stylesheet" href="./css/main.css">
+  <style>
+    /* Smooth scrolling for anchor links */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Slide down animation for mobile menu */
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .mobile-menu-open {
+      animation: slideDown 0.3s ease forwards;
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #f59e0b;
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d97706;
+    }
+    
+    /* Hover effects */
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: #f59e0b;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    /* Card hover effects */
+    .service-card, .menu-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .service-card:hover, .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Button pulse animation */
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+    
+    .btn-pulse:hover {
+      animation: pulse 0.5s ease;
+    }
+  </style>
+</head>
+<body class="bg-white overflow-x-hidden">
+
+  <!-- Navigation Bar -->
+  <nav class="bg-linear-to-r from-amber-600 to-amber-500 shadow-xl sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        
+        <!-- Logo with icon -->
+        <a href="#" class="flex items-center space-x-2 group">
+          <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center transform group-hover:rotate-90 transition duration-500">
+            <svg class="w-6 h-6 text-amber-600" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+            </svg>
+          </div>
+          <span class="text-2xl font-bold text-white tracking-tight">CUBE <span class="text-amber-200">Restaurant</span></span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden lg:flex space-x-8">
+          <a href="#home" class="nav-link text-white font-semibold hover:text-amber-200 transition">HOME</a>
+          <a href="#about" class="nav-link text-white font-semibold hover:text-amber-200 transition">ABOUT</a>
+          <a href="#menus" class="nav-link text-white font-semibold hover:text-amber-200 transition">MENUS</a>
+          <a href="#services" class="nav-link text-white font-semibold hover:text-amber-200 transition">SERVICES</a>
+          <a href="#events" class="nav-link text-white font-semibold hover:text-amber-200 transition">EVENTS</a>
+          <a href="#contact" class="nav-link text-white font-semibold hover:text-amber-200 transition">CONTACT</a>
+          <a href="#gallery" class="nav-link text-white font-semibold hover:text-amber-200 transition">GALLERY</a>
+          <a href="#blog" class="nav-link text-white font-semibold hover:text-amber-200 transition">BLOG</a>
+        </div>
+
+        <!-- Book Now Button Desktop -->
+        <div class="hidden lg:block">
+          <a href="#book-table" class="bg-white hover:bg-amber-100 text-amber-600 font-bold py-2.5 px-7 rounded-full transition duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 inline-block">
+            Book Now
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <div class="lg:hidden">
+          <button id="menu-toggle" class="text-white focus:outline-none p-2 rounded-lg hover:bg-amber-400 transition">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu-->
+      <div id="mobile-menu" class="hidden lg:hidden overflow-hidden bg-zinc-600">
+        <div class="flex flex-col space-y-3 pb-6 pt-2">
+          <a href="#home" class="mobile-nav-link text-white font-semibold hover:text-amber-200 transition py-2 px-3 rounded-lg hover:bg-amber-400">HOME</a>
+          <a href="#about" class="mobile-nav-link text-white font-semibold hover:text-amber-200 transition py-2 px-3 rounded-lg hover:bg-amber-400">ABOUT</a>
+          <a href="#menus" class="mobile-nav-link text-white font-semibold hover:text-amber-200 transition py-2 px-3 rounded-lg hover:bg-amber-400">MENUS</a>
+          <a href="#services" class="mobile-nav-link text-white font-semibold hover:text-amber-200 transition py-2 px-3 rounded-lg hover:bg-amber-400">SERVICES</a>
+          <a href="#events" class="mobile-nav-link text-white font-semibold hover:text-amber-200 transition py-2 px-3 rounded-lg hover:bg-amber-400">EVENTS</a>
+          <a href="#contact" class="mobile-nav-link text-white font-semibold hover:text-amber-200 transition py-2 px-3 rounded-lg hover:bg-amber-400">CONTACT</a>
+          <a href="#gallery" class="mobile-nav-link text-white font-semibold hover:text-amber-200 transition py-2 px-3 rounded-lg hover:bg-amber-400">GALLERY</a>
+          <a href="#blog" class="mobile-nav-link text-white font-semibold hover:text-amber-200 transition py-2 px-3 rounded-lg hover:bg-amber-400">BLOG</a>
+          <div class="pt-3">
+            <a href="#book-table" class="bg-white text-amber-600 font-bold py-3 px-6 rounded-full transition block text-center hover:bg-amber-100">
+              Book Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen min-h-150 flex items-center bg-fixed bg-cover bg-center" style="background-image: url('./Images/image5.jpeg');">
+      <div class="absolute inset-0 bg-opacity-60"></div>
+      
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+        <div class="animate__animated animate__fadeInUp">
+          <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight uppercase">
+            Foods That Matter to <br>
+            <span class="text-white-400 uppercase">Your Healthy Life Span</span>
+          </h1>
+          <p class="text-base sm:text-lg md:text-xl max-w-3xl mx-auto mb-8 text-white-400">
+            Lorem ipsum dolor sit amet consectetur adipiscing elit. Aliquam nona quia quis, aperiam nam consequat arcu etiam posuere convallis liber lobortis.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-5 justify-center">
+            <a href="#menus" class="bg-zinc-500 hover:bg-yellow-600 text-white font-semibold px-8 md:px-10 py-3 md:py-4 rounded-full transition transform hover:scale-105 shadow-xl btn-pulse inline-block text-center uppercase active:bg-teal-700 border-red-500">
+              Make Your Order
+            </a>
+            <a href="#book-table" class="bg-transparent hover:bg-white hover:text-amber-600 border-2 border-blue-950 text-white font-semibold px-8 md:px-10 py-3 md:py-4 rounded-full transition transform hover:scale-105 inline-block text-center uppercase active:bg-teal-700 ">
+              Book a Table Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6">
+          <div class="inline-block">
+            <span class="text-amber-500 font-bold text-sm uppercase tracking-wider">About Us</span>
+            <div class="w-12 h-1 bg-amber-500 mt-2"></div>
+          </div>
+          <h2 class="text-4xl md:text-5xl font-bold text-gray-900">Welcome to <span class="text-amber-500">CUBE Restaurant</span></h2>
+          <div class="space-y-4 text-gray-600 leading-relaxed">
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipiscing elit. Aliquam nona quia quis, aperiam nam consequat arcu etiam posuere convallis liber lobortis.
+            </p>
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipiscing elit. Quis vero dolor aperiam mauris egestas sed architecto ac quam asperiores velit id, tempora magnam culpa ad quis, dolorem nesciunt? Ad, neque?
+            </p>
+          </div><br><br>
+
+          <!-- Learn More Button -->
+          <div>
+            <button class="w-full uppercase sm:w-auto px-2 py-3 bg-green-800 border-2 border-orange-500 text-orange-600 font-semibold rounded-full hover:bg-orange-500 hover:text-white transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 flex items-center justify-center gap-2 group">
+            <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+              <span>learn more about us</span>
+            </button>
+          </div>
+        </div>
+        
+        <div class="rounded-2xl overflow-hidden shadow-2xl transform hover:scale-105 transition duration-500">
+          <img src="./Images/imge6.jpeg" alt="Fresh Ingredients" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Delicious Menus Section -->
+    <section id="menus" class="bg-amber-50 py-20 md:py-28">
+                <!-- Premium Menu Grid - 6 Items + View More Button -->
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+            
+            <!-- Section Header -->
+            <div class="text-center mb-12">
+              <span class="text-orange-500 font-bold text-sm uppercase tracking-wider">Premium Selection</span>
+              <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">Our Signature Dishes</h2>
+              <div class="w-20 h-1 bg-orange-500 mx-auto mt-4"></div>
+              <p class="text-gray-600 max-w-2xl mx-auto mt-4">Experience the finest culinary creations crafted by our expert chefs using the freshest ingredients</p>
+            </div>
+
+            <!-- Menu Grid - -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              
+              <!-- Menu Item 1 - Hamburger -->
+              <div class="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                <div class="relative overflow-hidden h-56">
+                  <img src="./Images/hamburger.jpg" alt="Juicy Hamburger" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <span class="absolute top-4 right-4 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">🔥 Popular</span>
+                </div>
+                <div class="p-6">
+                  <div class="flex justify-between items-start mb-3">
+                    <h3 class="text-2xl font-bold text-gray-900 group-hover:text-orange-500 transition-colors duration-300">Hamburger</h3>
+                    <span class="text-2xl font-bold text-orange-500">$12.99</span>
+                  </div>
+                  <p class="text-gray-500 text-sm mb-4">Juicy beef patty with fresh lettuce, tomatoes, melted cheese, and our special sauce served with crispy fries.</p>
+                  <div class="flex flex-wrap gap-2 mb-5">
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🍔 Beef</span>
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🧀 Cheese</span>
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🥬 Fresh</span>
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🍟 Fries</span>
+                  </div>
+                  <div class="flex items-center gap-2 mb-5">
+                    <div class="flex text-yellow-400">★★★★★</div>
+                    <span class="text-gray-500 text-sm">(124 reviews)</span>
+                  </div>
+                  <button class="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold py-3 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-xl flex items-center justify-center gap-2 group">
+                    <span>Order Now</span>
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Menu Item 2 - Schwarmah -->
+              <div class="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                <div class="relative overflow-hidden h-56">
+                  <img src="./Images/schwarmah.jpg" alt="Delicious Schwarmah" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <span class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">👨‍🍳 Chef's Special</span>
+                </div>
+                <div class="p-6">
+                  <div class="flex justify-between items-start mb-3">
+                    <h3 class="text-2xl font-bold text-gray-900 group-hover:text-orange-500 transition-colors duration-300">Schwarmah</h3>
+                    <span class="text-2xl font-bold text-orange-500">$14.99</span>
+                  </div>
+                  <p class="text-gray-500 text-sm mb-4">Tender marinated chicken wrapped in warm pita bread with garlic sauce, pickles, and fresh vegetables.</p>
+                  <div class="flex flex-wrap gap-2 mb-5">
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🍗 Chicken</span>
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🥙 Pita</span>
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🧄 Garlic Sauce</span>
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🥒 Pickles</span>
+                  </div>
+                  <div class="flex items-center gap-2 mb-5">
+                    <div class="flex text-yellow-400">★★★★☆</div>
+                    <span class="text-gray-500 text-sm">(98 reviews)</span>
+                  </div>
+                  <button class="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold py-3 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-xl flex items-center justify-center gap-2 group">
+                    <span>Order Now</span>
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Menu Item 3 - Achekeh -->
+              <div class="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                <div class="relative overflow-hidden h-56">
+                  <img src="./Images/achekeh.jpg" alt="Traditional Achekeh" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <span class="absolute top-4 right-4 bg-purple-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">⭐ Limited Time</span>
+                </div>
+                <div class="p-6">
+                  <div class="flex justify-between items-start mb-3">
+                    <h3 class="text-2xl font-bold text-gray-900 group-hover:text-orange-500 transition-colors duration-300">Achekeh</h3>
+                    <span class="text-2xl font-bold text-orange-500">$16.99</span>
+                  </div>
+                  <p class="text-gray-500 text-sm mb-4">Authentic African delicacy with rich spices, served with jollof rice, plantains, and special dipping sauce.</p>
+                  <div class="flex flex-wrap gap-2 mb-5">
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🌶️ Spicy</span>
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🍚 Jollof Rice</span>
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🍌 Plantains</span>
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🥘 Special Sauce</span>
+                  </div>
+                  <div class="flex items-center gap-2 mb-5">
+                    <div class="flex text-yellow-400">★★★★★</div>
+                    <span class="text-gray-500 text-sm">(67 reviews)</span>
+                  </div>
+                  <button class="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold py-3 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-xl flex items-center justify-center gap-2 group">
+                    <span>Order Now</span>
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Menu Item 4 - Pizza Margherita -->
+              <div class="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                <div class="relative overflow-hidden h-56">
+                  <img src="./Images/pizza.jpg" alt="Pizza Margherita" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <span class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">🍕 Best Seller</span>
+                </div>
+                <div class="p-6">
+                  <div class="flex justify-between items-start mb-3">
+                    <h3 class="text-2xl font-bold text-gray-900 group-hover:text-orange-500 transition-colors duration-300">Pizza Margherita</h3>
+                    <span class="text-2xl font-bold text-orange-500">$18.99</span>
+                  </div>
+                  <p class="text-gray-500 text-sm mb-4">Traditional Italian pizza with fresh mozzarella, ripe tomatoes, basil leaves, and extra virgin olive oil.</p>
+                  <div class="flex flex-wrap gap-2 mb-5">
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🍕 Mozzarella</span>
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🍅 Tomatoes</span>
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🌿 Basil</span>
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🫒 Olive Oil</span>
+                  </div>
+                  <div class="flex items-center gap-2 mb-5">
+                    <div class="flex text-yellow-400">★★★★★</div>
+                    <span class="text-gray-500 text-sm">(203 reviews)</span>
+                  </div>
+                  <button class="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold py-3 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-xl flex items-center justify-center gap-2 group">
+                    <span>Order Now</span>
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Menu Item 5 - Grilled Salmon -->
+              <div class="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                <div class="relative overflow-hidden h-56">
+                  <img src="./Images/salmon.jpg" alt="Grilled Salmon" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <span class="absolute top-4 right-4 bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">🐟 Healthy Choice</span>
+                </div>
+                <div class="p-6">
+                  <div class="flex justify-between items-start mb-3">
+                    <h3 class="text-2xl font-bold text-gray-900 group-hover:text-orange-500 transition-colors duration-300">Grilled Salmon</h3>
+                    <span class="text-2xl font-bold text-orange-500">$24.99</span>
+                  </div>
+                  <p class="text-gray-500 text-sm mb-4">Fresh Atlantic salmon grilled to perfection, served with seasonal vegetables and lemon butter sauce.</p>
+                  <div class="flex flex-wrap gap-2 mb-5">
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🐟 Salmon</span>
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🥦 Vegetables</span>
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🍋 Lemon Sauce</span>
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🌿 Herbs</span>
+                  </div>
+                  <div class="flex items-center gap-2 mb-5">
+                    <div class="flex text-yellow-400">★★★★☆</div>
+                    <span class="text-gray-500 text-sm">(86 reviews)</span>
+                  </div>
+                  <button class="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold py-3 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-xl flex items-center justify-center gap-2 group">
+                    <span>Order Now</span>
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Menu Item 6 - Pasta Carbonara -->
+              <div class="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                <div class="relative overflow-hidden h-56">
+                  <img src="./Images/pasta.jpg" alt="Pasta Carbonara" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <span class="absolute top-4 right-4 bg-yellow-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">🍝 Italian Classic</span>
+                </div>
+                <div class="p-6">
+                  <div class="flex justify-between items-start mb-3">
+                    <h3 class="text-2xl font-bold text-gray-900 group-hover:text-orange-500 transition-colors duration-300">Pasta Carbonara</h3>
+                    <span class="text-2xl font-bold text-orange-500">$15.99</span>
+                  </div>
+                  <p class="text-gray-500 text-sm mb-4">Creamy pasta with crispy pancetta, egg yolk, Parmesan cheese, and freshly cracked black pepper.</p>
+                  <div class="flex flex-wrap gap-2 mb-5">
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🍝 Pasta</span>
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🥓 Pancetta</span>
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🧀 Parmesan</span>
+                    <span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full">🌶️ Black Pepper</span>
+                  </div>
+                  <div class="flex items-center gap-2 mb-5">
+                    <div class="flex text-yellow-400">★★★★☆</div>
+                    <span class="text-gray-500 text-sm">(112 reviews)</span>
+                  </div>
+                  <button class="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold py-3 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-xl flex items-center justify-center gap-2 group">
+                    <span>Order Now</span>
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- View More Menu Button -->
+            <div class="text-center mt-12">
+              <button class="group relative inline-flex items-center justify-center px-8 py-4 bg-transparent border-2 border-orange-500 text-orange-500 font-bold rounded-full overflow-hidden transition-all duration-300 hover:bg-orange-500 hover:text-white hover:shadow-xl hover:scale-105">
+                <span class="relative z-10 flex items-center gap-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                  </svg>
+                  View Full Menu
+                  <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+     
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 md:py-28 bg-linear-to-r from-amber-600 to-amber-500">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="text-white font-bold text-sm uppercase tracking-wider">What We Offer</span>
+          <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Our Premium Services</h2>
+          <div class="w-20 h-1 bg-white mx-auto mt-4"></div>
+          <p class="text-amber-100 max-w-2xl mx-auto mt-4">
+            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nesciunt doloremque vel rerum eaque asperiores.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="service-card bg-white rounded-2xl p-6 text-center hover:bg-amber-50">
+            <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-10 h-10 text-amber-600" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Wedding Events</h3>
+            <p class="text-gray-600">Perfect venue for your special day</p>
+          </div>
+
+          <div class="service-card bg-white rounded-2xl p-6 text-center hover:bg-amber-50">
+            <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-10 h-10 text-amber-600" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Food Catering</h3>
+            <p class="text-gray-600">Delicious food for any occasion</p>
+          </div>
+
+          <div class="service-card bg-white rounded-2xl p-6 text-center hover:bg-amber-50">
+            <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-10 h-10 text-amber-600" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Birthday Parties</h3>
+            <p class="text-gray-600">Celebrate with style and taste</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="py-20 md:py-28 bg-yellow-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="text-amber-500 font-bold text-sm uppercase tracking-wider">Upcoming Events</span>
+          <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Don't Miss Our Events</h2>
+          <div class="w-20 h-1 bg-amber-500 mx-auto mt-4"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Event 1 -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-2xl transform hover:scale-105 transition duration-500">
+            <img src="./Images/image4.jpeg" class="w-full h-100 object-cover" alt="Event">
+            <div class="p-8">
+              <div class="flex justify-between items-center mb-4">
+                <span class="bg-amber-500 text-white px-3 py-1 rounded-full text-sm">Popular</span>
+              </div>
+
+              <h3 class="text-2xl font-bold text-gray-900 mb-2">Jolly Jet Events</h3>
+              <p class="text-gray-600 mb-4">📍 Aberdeen</p>
+              <span class="text-gray-400  text-2xl">Le500</span>
+
+              <!--  Button Group  -->
+                <div class="flex flex-col sm:flex-row items-center gap-4 mt-8 ">
+                  <!-- Primary Button - Book Ticket -->
+                  <button class="w-full uppercase sm:w-auto px-8 py-3 bg-linear-to-r from-orange-500 to-orange-600 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 flex items-center justify-center gap-2 group">
+                    <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"></path>
+                    </svg>
+                    <span>Book a Ticket</span>
+                  </button>
+
+                  <!-- Secondary Button - More Info -->
+                  <button class="w-full uppercase sm:w-auto px-8 py-3 bg-transparent border-2 border-orange-500 text-orange-600 font-semibold rounded-full hover:bg-orange-500 hover:text-white transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 flex items-center justify-center gap-2 group">
+                    <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>More Info</span>
+                  </button>
+                </div>
+            </div>
+          </div>
+
+          <!-- Event 2 -->
+          <div class="bg-white rounded-2xl overflow-hidden shadow-2xl transform hover:scale-105 transition   duration-500">
+            <img src="./Images/image2.jpeg" class="w-full h-100 object-cover" alt="Event">
+            <div class="p-8">
+              <div class="flex justify-between items-center mb-4">
+                <span class="bg-amber-500 text-white px-3 py-1 rounded-full text-sm">Popular</span>
+              </div>
+
+              <h3 class="text-2xl font-bold text-gray-900 mb-2">Jolly Jet Events</h3>
+              <p class="text-gray-600 mb-4">📍 Aberdeen</p>
+              <span class="text-gray-400  text-2xl">Le500</span>
+
+              <!--  Button Group  -->
+                <div class="flex flex-col sm:flex-row items-center gap-4 mt-8 uppercase">
+                  <!-- Primary Button - Book Ticket -->
+                  <button class="w-full uppercase sm:w-auto px-8 py-3 bg-linear-to-r from-orange-500 to-orange-600 text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 flex items-center justify-center gap-2 group">
+                    <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"></path>
+                    </svg>
+                    <span>Book a Ticket</span>
+                  </button>
+
+                  <!-- Secondary Button  -->
+                  <button class="w-full uppercase sm:w-auto px-8 py-3 bg-transparent border-2 border-orange-500 text-orange-600 font-semibold rounded-full hover:bg-orange-500 hover:text-white transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 flex items-center justify-center gap-2 group">
+                    <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>More Info</span>
+                  </button>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Book a Table Form Section -->
+    <section id="book-table" class="py-20 md:py-28 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-linear-to-r from-amber-50 to-orange-50 rounded-3xl shadow-2xl overflow-hidden">
+          <div class="grid md:grid-cols-2">
+            <div class="h-80 md:h-full">
+              <img src="./Images/image4.jpeg" class="w-full h-full object-cover" alt="Book a table">
+            </div>
+            <div class="p-8 md:p-12">
+              <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">Book a Table</h2>
+              <p class="text-gray-600 mb-6">Reserve your spot for an unforgettable dining experience</p>
+              
+              <form class="space-y-5">
+                <div>
+                  <input type="text" placeholder="Full Name" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                  <input type="email" placeholder="Email Address" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <input type="number" placeholder="People" class="p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                  <input type="date" class="p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                  <textarea rows="3" placeholder="Special Requests" class="w-full p-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                </div>
+                <button class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 rounded-xl transition transform hover:scale-105">
+                  Reserve Your Table
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="flex justify-center space-x-6 mb-6">
+          <a href="#" class="hover:text-amber-500 transition">Facebook</a>
+          <a href="#" class="hover:text-amber-500 transition">Instagram</a>
+          <a href="#" class="hover:text-amber-500 transition">Twitter</a>
+        </div>
+        <p class="text-gray-400">&copy; 2024 CUBE Restaurant. All rights reserved.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Mobile menu toggle with slide animation
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    menuToggle.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.classList.add('mobile-menu-open');
+      } else {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('mobile-menu-open');
+      }
+    });
+    
+    // Close mobile menu when clicking a link
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('mobile-menu-open');
+      });
+    });
+  </script>
+</body>
+</html>
